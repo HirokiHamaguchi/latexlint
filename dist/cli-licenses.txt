@@ -23,7 +23,7 @@ SOFTWARE.
 
 ---
 
-brace-expansion@2.1.2 (MIT)
+brace-expansion@2.1.8 (MIT)
 MIT License
 
 Copyright (c) 2013 Julian Gruber <julian@juliangruber.com>
@@ -67,7 +67,7 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ---
 
-ignore@7.0.6 (MIT)
+ignore@7.0.18 (MIT)
 Copyright (c) 2013 Kael Zhang <i@kael.me>, contributors
 http://kael.me/
 

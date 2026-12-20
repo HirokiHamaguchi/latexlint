@@ -39,6 +39,12 @@ function isWrongArticle(article: string, content: string): boolean {
       return false;
   }
 
+  // Use the letter name, not the "var" prefix. Upsilon has two pronunciations.
+  if (/^\\(?:alpha|epsilon|varepsilon|eta|iota|omicron|omega|Omega)$/.test(main))
+    return normalizedArticle === "a";
+  if (/^\\(?:beta|[Gg]amma|[Dd]elta|zeta|[Tt]heta|vartheta|kappa|varkappa|[Ll]ambda|mu|nu|[Xx]i|[Pp]i|varpi|rho|varrho|[Ss]igma|varsigma|tau|[Pp]hi|varphi|chi|[Pp]si)$/.test(main))
+    return normalizedArticle === "an";
+
   // 3. Extract the "spoken" leading unit
   let target: string | null = null;
 

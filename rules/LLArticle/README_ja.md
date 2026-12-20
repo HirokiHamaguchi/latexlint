@@ -30,6 +30,8 @@
    * NG: `a XOR` → OK: `an XOR` (Exclusive OR)
 
 3. LaTeXのコマンド:
+   * NG: `a $\varepsilon$` → OK: `an $\varepsilon$`
+   * NG: `an $\beta$` → OK: `a $\beta$`
    * NG: `a $\mathbb{R}$-valued` → OK: `an $\mathbb{R}$-valued`
    * NG: `a $L^1$` → OK: `an $L^1$`
    * NG: `a $\ell^2$` → OK: `an $\ell^2$`

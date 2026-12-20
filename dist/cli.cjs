@@ -8352,6 +8352,10 @@ function isWrongArticle(article, content) {
     !/^\{[^}]*\}$/.test(rest))
       return false;
   }
+  if (/^\\(?:alpha|epsilon|varepsilon|eta|iota|omicron|omega|Omega)$/.test(main2))
+    return normalizedArticle === "a";
+  if (/^\\(?:beta|[Gg]amma|[Dd]elta|zeta|[Tt]heta|vartheta|kappa|varkappa|[Ll]ambda|mu|nu|[Xx]i|[Pp]i|varpi|rho|varrho|[Ss]igma|varsigma|tau|[Pp]hi|varphi|chi|[Pp]si)$/.test(main2))
+    return normalizedArticle === "an";
   let target = null;
   if (main2.length === 1)
     target = main2.toLowerCase();

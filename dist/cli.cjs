@@ -8608,7 +8608,14 @@ function LLColonForMapping(doc, txt) {
       for (let wordCount = 0; wordCount < 10; wordCount++) {
         while (i >= 0 && /\s/.test(txt.text[i])) i--;
         if (i < 0) break;
-        while (i >= 0 && txt.text[i] !== ":" && txt.text[i] !== "$" && /\S/.test(txt.text[i])) i--;
+        while (i >= 0 && txt.text[i] !== "$" && /\S/.test(txt.text[i])) {
+          if (txt.text[i] === ":") {
+            let start = i;
+            while (txt.text[start - 1] === "\\") start--;
+            if ((i - start) % 2 === 0) break;
+          }
+          i--;
+        }
         if (i < 0) break;
         if (txt.text[i] === "$") break;
         if (txt.text[i] === ":") {

@@ -7,3 +7,4 @@ You likely want to use `\colon` instead.
 
 `\colon` is recommended for the mapping symbol. `:` is used for ratios, such as `1:2`.
 When `\to`, `\mapsto`, or `\rightarrow` appear, the rule looks back up to 10 words to find the nearest `:`, using some heuristics to suppress false positives.
+The rule skips the spacing command `\:`.

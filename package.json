@@ -197,7 +197,7 @@
     "@types/vscode": "^1.96.0",
     "@typescript-eslint/eslint-plugin": "^8.17.0",
     "@typescript-eslint/parser": "^8.17.0",
-    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-cli": "^0.0.16",
     "@vscode/test-electron": "^2.4.1",
     "esbuild": "^0.28.1",
     "eslint": "^9.16.0",
@@ -205,7 +205,7 @@
     "typescript": "^5.7.2",
     "webpack": "^5.105.0",
     "webpack-cli": "^5.1.4",
-    "glob": "^10.5.0",
+    "glob": "^14.0.6",
     "ignore": "^7.0.6"
   },
   "repository": {

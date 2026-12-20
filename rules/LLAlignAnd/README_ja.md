@@ -5,4 +5,4 @@
 
 ![rules/LLAlignAnd](https://raw.githubusercontent.com/HirokiHamaguchi/latexlint/master/rules/LLAlignAnd/LLAlignAnd.png)
 
-また、`\neq&`、`\leq&`、`\geq&`なども検出します。
+また、`\neq&`、`\leq&`、`\geq&`、`\subset &`、`\in &`、`\cong &`なども検出します。

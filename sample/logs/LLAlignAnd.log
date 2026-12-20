@@ -1,4 +1,4 @@
-[CODE] LLAlignAnd (185)
+[CODE] LLAlignAnd (186)
 - file: ..\latexlint-externals\submodules\OpenLogic\content\methods\induction\structural-induction.tex (line 25)
   error: = &
   message: Use &= or ={}& instead of =& to avoid spacing issues in align-like environments.
@@ -621,6 +621,13 @@
    148: \begin{split}
 >  149: 	g_{\mu\nu}dx^\mu dx^\nu =&
    150:     -\left(1-\frac{2Mr}{\Sigma}-\lambda H_1\right) dt^2 \\
+
+- file: sample\arxiv_sources\2604.02240v1\main.tex (line 813)
+  error: \equiv &
+  message: Use &\equiv or \equiv{}& instead of \equiv& to avoid spacing issues in align-like environments.
+   812: \begin{align}
+>  813:     f'_\infty (z) \equiv &\,
+   814:     -4 \pi \sum_{\xi_0} \xi_0 \sin (z\xi_0)\,
 
 - file: sample\arxiv_sources\2604.02240v1\main.tex (line 816)
   error: = &

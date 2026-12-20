@@ -8268,7 +8268,7 @@ function ranges2diagnostics(code, messages2, ranges) {
 }
 
 // src/LL/LLAlignAnd.ts
-var ALIGN_OPERATOR_BEFORE_AMPERSAND_PATTERN = /(=|<|>|\\neq|\\leq|\\geq|\\le|\\ge|\\succ|\\prec|\\succeq|\\preceq|\\approx|\\asymp|\\iff|\\implies|\\impliedby)\s*&/g;
+var ALIGN_OPERATOR_BEFORE_AMPERSAND_PATTERN = /(=|<|>|\\neq|\\leq|\\geq|\\le|\\ge|\\succ|\\prec|\\succeq|\\preceq|\\approx|\\asymp|\\iff|\\implies|\\impliedby|\\subset|\\subseteq|\\subsetneq|\\supset|\\supseteq|\\supsetneq|\\in|\\notin|\\ni|\\equiv|\\sim|\\simeq|\\cong)\s*&/g;
 function LLAlignAnd(doc, txt) {
   const code = "LLAlignAnd";
   const message = messages[code];

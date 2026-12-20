@@ -4,7 +4,7 @@ import { messages } from '../util/constants';
 import match2range from '../util/match2range';
 import ranges2diagnostics from '../util/ranges2diagnostics';
 
-const ALIGN_OPERATOR_BEFORE_AMPERSAND_PATTERN = /(=|<|>|\\neq|\\leq|\\geq|\\le|\\ge|\\succ|\\prec|\\succeq|\\preceq|\\approx|\\asymp|\\iff|\\implies|\\impliedby)\s*&/g;
+const ALIGN_OPERATOR_BEFORE_AMPERSAND_PATTERN = /(=|<|>|\\neq|\\leq|\\geq|\\le|\\ge|\\succ|\\prec|\\succeq|\\preceq|\\approx|\\asymp|\\iff|\\implies|\\impliedby|\\subset|\\subseteq|\\subsetneq|\\supset|\\supseteq|\\supsetneq|\\in|\\notin|\\ni|\\equiv|\\sim|\\simeq|\\cong)\s*&/g;
 
 export default function LLAlignAnd(doc: vscode.TextDocument, txt: LLText): vscode.Diagnostic[] {
     const code = 'LLAlignAnd';

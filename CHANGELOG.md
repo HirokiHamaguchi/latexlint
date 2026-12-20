@@ -2,6 +2,10 @@
 
 All notable changes to the "latexlint" will be documented in this file.
 
+## 2.0.3 - 2026-12-20
+
+- Avoid matching unrelated numbers and byte symbols in `LLSI` (#40).
+
 ## 2.0.2 - 2026-11-25
 
 - Include the bundled CLI and license notices in release tags for pre-commit.

@@ -29141,30 +29141,10 @@ init_define_LATEXLINT_DEFAULTS();
 function LLSI(doc, txt) {
   if (doc.languageId !== "latex") return [];
   const ranges = [];
-  for (const match of txt.text.matchAll(/B(?![a-zA-Z])/g)) {
-    let i = match.index;
-    if (!/(?:k|K|M|G|T|P|E|Z|Y|Ki|Mi|Gi|Ti|Pi|Ei|Zi|Yi)$/.test(
-      txt.text.slice(Math.max(0, i - 2), i)
-    ))
-      continue;
-    let i2 = txt.text[match.index - 1] === "i" ? match.index - 2 : match.index - 1;
-    if (/[a-zA-Z\\]/.test(txt.text[i2 - 1])) continue;
-    let is_valid = true;
-    while (i > 0 && !/\d/.test(txt.text[i])) {
-      if (txt.text[i] === ")") is_valid = false;
-      i--;
-    }
-    if (!is_valid) continue;
-    while (i > 0 && /\d/.test(txt.text[i - 1])) i--;
-    if (i > 0) {
-      const charBeforeNumber = txt.text[i - 1];
-      if (["@", "_", "/", "\\"].includes(charBeforeNumber)) continue;
-    }
-    const j = match.index + 1;
-    const match2 = txt.text.slice(i, j).match(/\d\S* ?\S*/);
-    if (!match2 || match2[0].length !== j - i) continue;
-    const startPos = doc.positionAt(i);
-    const endPos = doc.positionAt(j);
+  const quantity = /(?<![\d@_/\\])\d+(?:\.\d+)?(?:\$|\\\))?(?:[ \t~]|\\[,;: ])*(?:\$|\\\()?(?:\\(?:mathrm|text|textnormal|textrm|mbox)\{)?(?:k|[KMGTPEZY]i?)B(?![a-zA-Z])/g;
+  for (const match of txt.text.matchAll(quantity)) {
+    const startPos = doc.positionAt(match.index);
+    const endPos = doc.positionAt(match.index + match[0].length);
     ranges.push(new Range(startPos, endPos));
   }
   const code = "LLSI";

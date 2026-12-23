@@ -1,4 +1,4 @@
-[CODE] LLArticle (3)
+[CODE] LLArticle (6)
 - file: sample\arxiv_sources\1101.2623v9\CaratheodoryGibbsMeasures4.tex (line 621)
   error: a $\mathcal{F}$
   message: Before "$\mathcal{F}$", "an" might be more appropriate than "a".
@@ -12,6 +12,27 @@
   3169: 
 > 3170: An $\mathbb{C}$-vector space $\mathcal{A}$ of functions $a:\mathbb{R}\rightarrow\mathbb{C}$
   3171: is a \textbf{\emph{space of coefficients}} if for every $a\in\mathcal{A}\setminus\{ 0\} $
+
+- file: sample\arxiv_sources\2602.01135v2\example_paper.tex (line 1220)
+  error: a \(\epsilon\)
+  message: Before "\(\epsilon\)", "an" might be more appropriate than "a".
+  1219: \textit{(Proof sketch)}
+> 1220: By induction, we show that for each sequential step \(t\), we can recover the potential causes \(E_{<t}\) of the effect event \(E_t\) using the consistent CMI estimator (Prop.~\ref{prop:consistency_cmi}) which generates a \(\epsilon\)-Strong Faithful CI-test (Lemma~\ref{lemma:identifiability}) and control for lagged effects using (Def.~\ref{def:lagged_ig}). By temporal precedence (A\ref{assumption:temporal_precedence}) and causal sufficiency (A\ref{assumption:causal_sufficiency}), we can conclude that no other events will affect the effect event \(E_t\) and thus verify the heredity.
+  1221: 
+
+- file: sample\arxiv_sources\2603.16313v2\c4.tex (line 1435)
+  error: a \(\epsilon\)
+  message: Before "\(\epsilon\)", "an" might be more appropriate than "a".
+  1434: \textit{(Proof Sketch)}
+> 1435: By induction, we show that for each sequential step \(t\), we can recover the potential causes \(E_{<t}\) of the effect event \(E_t\) using the consistent CMI estimator (Prop.~\ref{prop:consistency_cmi_trace}) which generates a \(\epsilon\)-Strong Faithful CI-test (Lemma~\ref{lemma:identifiability_trace}) and control for lagged effects using (Def.~\ref{def:lagged_ig}). By temporal precedence (A\ref{assumption:temporal_precedence}) and causal sufficiency (A\ref{assumption:causal_sufficiency}), we can conclude that no other events will affect the effect event \(E_t\) and thus verify the heredity.
+  1436: 
+
+- file: sample\arxiv_sources\2604.02053v1\tb149_iq.tex (line 179)
+  error: a $\alpha$
+  message: Before "$\alpha$", "an" might be more appropriate than "a".
+   178: \item First imaging of \tb\ with a commercial PET/CT.
+>  179: \item PET imaging of a $\alpha$ emitting therapeutic radionuclide. 
+   180: \item Quantitative accuracy of \tb\ comparable to \isotope[18]{F}. 
 
 - file: sample\arxiv_sources\2604.02260v1\main.tex (line 695)
   error: a RKHS

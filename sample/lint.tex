@@ -134,6 +134,12 @@
 			x \asymp  & y
 		\end{align*}
 	\end{minipage}
+	\begin{minipage}{.1\columnwidth}
+		\begin{align*}
+			A \subset & B \\
+			x \in & A
+		\end{align*}
+	\end{minipage}
 \end{center}
 
 verbatim does not care about this rule: \verb| a =& b |
@@ -264,18 +270,17 @@ NG: an \(u\) → OK: a \(u\)
 
 \subsection{LaTeX Commands}
 
-OK: An $\mathbb{R}$-valued.
-
-\begin{minipage}{0.5\textwidth}
+\begin{minipage}[t]{0.5\textwidth}
 	\begin{itemize}
 		\item NG: `a $\mathbb{R}$-valued` → OK: `an $\mathbb{R}$-valued`
 		\item NG: `a $L^1$ norm` → OK: `an $L^1$ norm`
 		\item NG: `a $L^2$ norm` → OK: `an $L^2$ norm`
 		\item NG: `a $L^\infty$ norm` → OK: `an $L^\infty$ norm`
 		\item NG: `a $\ell^1$ norm` → OK: `an $\ell^1$ norm`
+		\item NG: `a $\varepsilon$-error` → OK: `an $\varepsilon$-error`
 	\end{itemize}
-\end{minipage}
-\begin{minipage}{0.5\textwidth}
+\end{minipage}%
+\begin{minipage}[t]{0.5\textwidth}
 	\begin{itemize}
 		\item NG: `a $\ell^2$ norm` → OK: `an $\ell^2$ norm`
 		\item NG: `a $\ell^\infty$ norm` → OK: `an $\ell^\infty$ norm`
@@ -463,10 +468,10 @@ This difference become clearer with some other math fonts.
 \begin{itembox}{We do NOT detect any of : in the following}
 	Here are examples of `:' we do not detect.
 	\begin{itemize}
-		\item $f\colon X \to Y$, the correct use of \textbackslash{}colon.
 		\item $A:B:C = 1:2:3$, the colon for ratio.
 		\item $A:B = 1:2$ and $X \to Y$, separated by dollar sign.
 		\item $g: (\text{some very very very very very long long long long words}) \to \mathbb{R}$, the false negative.
+		\item $Z \:|\: X \to Y$, spacing by \verb|\:|.
 	\end{itemize}
 \end{itembox}
 
@@ -795,6 +800,8 @@ If you really want to use $\sharp$, you can disable this rule.
 \newcommand{\EB}{Some command named as EB}
 
 10KB, $3.5$ MiB, $500 \mathrm{GB}$ are detected. 123 noNumWord GB will not be detected.
+
+The set $\{(P, Q) \in R^2\mid PB + QA = 0\}$ contains a \verb|\mid|.
 
 \EB. This is not ExaByte. This 1EB is one ExaByte.
 % We also must not detect this: 1\EB 1\testEB 1 \testEB 1 AEB

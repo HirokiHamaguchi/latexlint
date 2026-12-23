@@ -1,4 +1,4 @@
-[CODE] LLSI (135)
+[CODE] LLSI (125)
 - file: ..\latexlint-externals\submodules\coursebook\filesystems\filesystems.tex (line 218)
   error: 4KiB
   message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
@@ -208,13 +208,6 @@
   1221: However, on disk we also store the indirect block itself.
 > 1222: This means that an additional $4KiB$ of overhead will be used to account for the indirect block, so the total disk usage will be $4MiB + 12KiB$.
   1223: 
-
-- file: ..\latexlint-externals\submodules\coursebook\filesystems\filesystems.tex (line 1252)
-  error: 6$th KiB
-  message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
-  1251: Performing writes fall into two categories, writes to files and writes to directories.
-> 1252: First we'll focus on files and assume that we are writing a byte to the $6$th KiB of our file.
-  1253: To perform a write on a file at a particular offset, first the filesystem must go to the data block would start at that offset.
 
 - file: ..\latexlint-externals\submodules\coursebook\filesystems\filesystems.tex (line 1255)
   error: 2$KiB
@@ -440,13 +433,6 @@
 >  517: \item In an \keyword{ext2} filesystem with 32 bit addresses and 4KiB disk blocks, an inode can store 10 direct disk block numbers. What is the minimum file size required to require a single indirection table? ii) a double direction table?
    518: 
 
-- file: ..\latexlint-externals\submodules\coursebook\threads\threads.tex (line 495)
-  error: 8 KiB
-  message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
-   494: 
->  495: // 8 KiB stacks
-   496: #define STACK_SIZE (8 * 1024 * 1024)
-
 - file: sample\arxiv_sources\1609.03457v1\avail-engines.tex (line 146)
   error: 128GB
   message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
@@ -531,20 +517,6 @@
 >  143: The corpus consists of an unknown number of online tutors (a tutor could be represented in more than one dialogue) who were college students at a Pennsylvanian university. The students were middle school students, ranging from 6th-8th grade, from two schools. The student-level demographics represented in the corpus are unknown, however, the school-level demographics consisted of 52\% Latinx from a California public school and 100\% Black and male from a Pennsylvania charter school. Math proficiency is low at both schools, with  one school at zero percent proficiency suggesting the majority of students have low self-efficacy in learning math. Tutoring was performed remotely using Pencil as a remote communication platform with audio recordings transcribed within the platform. Individual dialogue recordings ranged in size from 100 bytes to 37KB. Transcriptions between 2KB and 8KB were used to provide sufficient utterances to assess dialogue while not overloading and slowing down the processing of  the GPT models. In addition, we strive to keep costs low, particularly when scaling to more transcriptions. For all transcriptions, the tutor was the first utterance in the dialogue, which was used as a guide in diarization. We prompt GPT-3.5-Turbo and GPT-4 using the prompt created (shown in Appendix E), with the temperature at 0. Running the prompt on 50 real-life tutoring dialogues, we  report the absolute performance of each model compared to a human grader. Appendix E displays the prompt used to assess real-life dialogues. 
    144: 
 
-- file: sample\arxiv_sources\2407.21009v4\arxiv.tex (line 396)
-  error: 80GB
-  message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
-   395: 
->  396: For generating responses, we use the MAmmoTH \citep{yue2023mammoth} codebase. The responses are graded using a GPT-4 grader, where GPT-4 Omni checks the correctness of a solution response against the ground truth solution. This allows us to account for cases where incorrect reasoning traces lead to a correct final answer. Appendix~\ref{app:prompt_eval} shows the prompt used for evaluation. During response generation, we set the temperature to 0 and top\_p to 1 for all models. All necessary compute details are discussed in Appendix~\ref{app:expts}%For open source LLMs, 2 80GB A100 GPUs and 72GB of RAM to run inference facilitated by vLLM~\citep{kwon2023efficient}. For evaluating GPT-4 Omni and GPT-4 Turbo, we use 25 parallel workers to make the API calls, and for Claude-3 Opus we use 2 workers.
-   397: 
-
-- file: sample\arxiv_sources\2407.21009v4\arxiv.tex (line 396)
-  error: 72GB
-  message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
-   395: 
->  396: For generating responses, we use the MAmmoTH \citep{yue2023mammoth} codebase. The responses are graded using a GPT-4 grader, where GPT-4 Omni checks the correctness of a solution response against the ground truth solution. This allows us to account for cases where incorrect reasoning traces lead to a correct final answer. Appendix~\ref{app:prompt_eval} shows the prompt used for evaluation. During response generation, we set the temperature to 0 and top\_p to 1 for all models. All necessary compute details are discussed in Appendix~\ref{app:expts}%For open source LLMs, 2 80GB A100 GPUs and 72GB of RAM to run inference facilitated by vLLM~\citep{kwon2023efficient}. For evaluating GPT-4 Omni and GPT-4 Turbo, we use 25 parallel workers to make the API calls, and for Claude-3 Opus we use 2 workers.
-   397: 
-
 - file: sample\arxiv_sources\2407.21009v4\arxiv.tex (line 882)
   error: 80GB
   message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
@@ -559,20 +531,6 @@
 >  882: For open source LLMs, we use 4 80GB A100 GPUs and 72GB of RAM to run inference facilitated by vLLM~\citep{kwon2023efficient}. We use 50 parallel workers while querying o1-preview, GPT-4 Omni, GPT-4 Turbo and Gemini-1.5-Pro, and 2 workers for querying Claude-3 Opus and Claude-3.5-Sonnet.
    883: 
 
-- file: sample\arxiv_sources\2407.21009v4\arxiv.tex (line 2009)
-  error: 80GB
-  message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
-  2008: 
-> 2009: For generating responses, we use the MAmmoTH \citep{yue2023mammoth} codebase. The responses are graded using a GPT-4 grader, where GPT-4 Omni checks the correctness of a solution response against the ground truth solution. This allows us to account for cases where incorrect reasoning traces lead to a correct final answer. Appendix~\ref{app:prompt_eval} shows the prompt used for evaluation. During response generation, we set the temperature to 0 and top\_p to 1 for all models. All necessary compute details are discussed in Appendix~\ref{app:expts}%For open source LLMs, 2 80GB A100 GPUs and 72GB of RAM to run inference facilitated by vLLM~\citep{kwon2023efficient}. For evaluating GPT-4 Omni and GPT-4 Turbo, we use 25 parallel workers to make the API calls, and for Claude-3 Opus we use 2 workers.
-  2010: 
-
-- file: sample\arxiv_sources\2407.21009v4\arxiv.tex (line 2009)
-  error: 72GB
-  message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
-  2008: 
-> 2009: For generating responses, we use the MAmmoTH \citep{yue2023mammoth} codebase. The responses are graded using a GPT-4 grader, where GPT-4 Omni checks the correctness of a solution response against the ground truth solution. This allows us to account for cases where incorrect reasoning traces lead to a correct final answer. Appendix~\ref{app:prompt_eval} shows the prompt used for evaluation. During response generation, we set the temperature to 0 and top\_p to 1 for all models. All necessary compute details are discussed in Appendix~\ref{app:expts}%For open source LLMs, 2 80GB A100 GPUs and 72GB of RAM to run inference facilitated by vLLM~\citep{kwon2023efficient}. For evaluating GPT-4 Omni and GPT-4 Turbo, we use 25 parallel workers to make the API calls, and for Claude-3 Opus we use 2 workers.
-  2010: 
-
 - file: sample\arxiv_sources\2407.21009v4\arxiv.tex (line 2492)
   error: 80GB
   message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
@@ -586,20 +544,6 @@
   2491: \label{app:expts}
 > 2492: For open source LLMs, we use 4 80GB A100 GPUs and 72GB of RAM to run inference facilitated by vLLM~\citep{kwon2023efficient}. We use 50 parallel workers while querying o1-preview, GPT-4 Omni, GPT-4 Turbo and Gemini-1.5-Pro, and 2 workers for querying Claude-3 Opus and Claude-3.5-Sonnet.
   2493: 
-
-- file: sample\arxiv_sources\2407.21009v4\example_paper.tex (line 390)
-  error: 80GB
-  message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
-   389: 
->  390: For generating responses, we use the MAmmoTH \citep{yue2023mammoth} codebase. The responses are graded using a GPT-4 grader, where GPT-4 Omni checks the correctness of a solution response against the ground truth solution. This allows us to account for cases where incorrect reasoning traces lead to a correct final answer. Appendix~\ref{app:prompt_eval} shows the prompt used for evaluation. During response generation, we set the temperature to 0 and top\_p to 1 for all models. All necessary compute details are discussed in Appendix~\ref{app:expts}%For open source LLMs, 2 80GB A100 GPUs and 72GB of RAM to run inference facilitated by vLLM~\citep{kwon2023efficient}. For evaluating GPT-4 Omni and GPT-4 Turbo, we use 25 parallel workers to make the API calls, and for Claude-3 Opus we use 2 workers.
-   391: 
-
-- file: sample\arxiv_sources\2407.21009v4\example_paper.tex (line 390)
-  error: 72GB
-  message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
-   389: 
->  390: For generating responses, we use the MAmmoTH \citep{yue2023mammoth} codebase. The responses are graded using a GPT-4 grader, where GPT-4 Omni checks the correctness of a solution response against the ground truth solution. This allows us to account for cases where incorrect reasoning traces lead to a correct final answer. Appendix~\ref{app:prompt_eval} shows the prompt used for evaluation. During response generation, we set the temperature to 0 and top\_p to 1 for all models. All necessary compute details are discussed in Appendix~\ref{app:expts}%For open source LLMs, 2 80GB A100 GPUs and 72GB of RAM to run inference facilitated by vLLM~\citep{kwon2023efficient}. For evaluating GPT-4 Omni and GPT-4 Turbo, we use 25 parallel workers to make the API calls, and for Claude-3 Opus we use 2 workers.
-   391: 
 
 - file: sample\arxiv_sources\2407.21009v4\example_paper.tex (line 873)
   error: 80GB
@@ -672,7 +616,7 @@
    337: 
 
 - file: sample\arxiv_sources\2604.02109v1\Article.tex (line 106)
-  error: 1 GB
+  error: 26.1 GB
   message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
    105: 
 >  106: \textbf{Synthetic data generation}. Our data generation pipeline leverages NVIDIA Isaac Sim's physics-based simulation platform, built on Omniverse, to generate synthetic LiDAR datasets for 6-DoF pose estimation training. The pipeline utilizes Omniverse Replicator for domain randomization and realistic sensor modeling, configuring an RTX-based LiDAR via JSON parameters, defining intrinsic parameters (e.g., resolution, range, beam divergence) and realistic noise profiles to accurately emulate an Ouster OS1-128 sensor. To ensure diversity and enhance real-world generalization, the pipeline dynamically loads varied simulated environments, randomizes object layouts and LiDAR viewpoints. Additionally, it applies object-level augmentations, including scaling (±15\%), full 360° yaw rotations, and varying instance counts (1–5) to further prevent overfitting and enrich the training data. Ground truth labels follow the OpenPCDet standard format, with a ray-hit filter ensuring only LiDAR-visible objects are annotated \cite{ref27}. A dataset comprising 15,000 samples ($\approx$ 26.1 GB) was generated, including all object categories. Separate models were trained for each category using a 50\% train-test split. Fig.~\ref{fig:synthetic_data} illustrates the synthetic data generation, highlighting the diversity of simulated environments and the application of object-level augmentation.
@@ -769,36 +713,29 @@
 >   93: In this work, we use the application data from the NERSC Perlmutter system from March 2025. Perlmutter is an HPE (Hewlett-Packard Enterprise) Cray EX supercomputer that contains 3,072 CPU-only nodes and 1,792 GPU-accelerated nodes. We are mainly interested in the GPU nodes, each equipped with one AMD EPYC 7763 CPU, four NVIDIA A100 GPUs, and four HPE Slingshot 11 NICs. The A100 GPU memory is 40 GB on 1,536 nodes and 80 GB on the remaining 256 nodes. This work includes utilization data from all available GPU nodes across regular and premium Quality of Service (QoS) classes. Since the shared GPU nodes allow multi-tenancy and resource sharing of GPU jobs, we leave a more comprehensive resource utilization analysis of the shared nodes for future work.
     94: 
 
-- file: sample\arxiv_sources\2604.02164v1\hair2026.tex (line 887)
-  error: 2022]YB
-  message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
-   886: \begin{acknowledgments}
->  887: This research was funded by the National Natural Science Foundation of China (No.~12505064), Guizhou Provincial Basic Research Program (Natural Science) Youth Guidance Program  (No.~QN [2025] 365), the project of Young Scientific and Technical Talents Development of Education Department of Guizhou Province (No.~[2024] 79), the Guizhou Provincial Basic Research Program General Project (No.~MS [2026] 068), and the Science and Technology Foundation of Guizhou Province (No.~ZK[2022]YB029). A. \"O. would like to acknowledge networking support of the COST Action CA21106 - COSMIC WISPers in the Dark Universe: Theory, astrophysics and experiments (CosmicWISPers), the COST Action CA22113 - Fundamental challenges in theoretical physics (THEORY-CHALLENGES), the COST Action CA21136 - Addressing observational tensions in cosmology with systematics and fundamental physics (CosmoVerse), the COST Action CA23130 - Bridging high and low energies in search of quantum gravity (BridgeQG), and the COST Action CA23115 - Relativistic Quantum Information (RQI) funded by COST (European Cooperation in Science and Technology). A. \"O. also thanks to EMU, TUBITAK, ULAKBIM (Turkiye) and SCOAP3 (Switzerland) for their support.
-   888: 
-
 - file: sample\arxiv_sources\2604.02166v1\main.tex (line 158)
-  error: 8~TB
+  error: 0.8~TB
   message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
    157: As the number of parallel pores and acquisition bandwidth increase, the resulting data streams rapidly exceed the capacity of conventional acquisition and storage workflows. 
 >  158: A four-channel system operating at MHz sampling rates already produces hundreds of gigabytes per hour, exceeding 0.8~TB per 30 minutes, while only a small fraction of data points correspond to informative molecular events~\cite{rosenstein2012integrated, fragasso20191, bell2016digitally}. Current experiments typically rely on indiscriminate recording, where all data are written to disk and event detection is performed offline using threshold-based routines, wavelet transforms, cumulative-sum statistics, or hidden Markov models~\cite{shekar2019wavelet, nakane2003nanopore, han2018accurate}. This architecture is fundamentally unscalable: the bottleneck is not analysis sophistication but the requirement that every raw sample be acquired, stored, and transferred before any information can be extracted. Triggering strategies and real-time voltage actuation have addressed specific aspects of this problem~\cite{Langecker2015, Rand2022, Mi2024}, and adaptive sampling has been demonstrated for biological nanopores~\cite{kovaka2021targeted, ulrich2022readbouncer}, but no existing framework provides a scalable, hardware-agnostic architecture for parallel event detection and selective data retention across solid-state nanopore arrays operating at MHz bandwidths.
    159: 
 
 - file: sample\arxiv_sources\2604.02166v1\main.tex (line 195)
-  error: 8~TB
+  error: 0.8~TB
   message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
    194: 
 >  195: The primary advantage of the data sieving approach is a massive reduction in stored data volume. In a standard 30-minute acquisition at 4~$\times$~27~MHz (16-bit), traditional indiscriminate logging would produce $\sim$0.8~TB of data including voltage traces. By contrast, Data Sieving links file growth directly to molecular information content rather than experimental duration. As shown in Fig.~\ref{fig:fig3_datareduction}b, while traditional logging grows linearly over time, Data Sieving storage scales only with the number of detected event candidates.
    196: 
 
 - file: sample\arxiv_sources\2604.02171v1\lrec2026-example.tex (line 311)
-  error: 3 GB
+  error: 33.3 GB
   message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
    310: 
 >  311: We report in Table~\ref{tab:time} the inference time and precision--speed trade-off for both systems on the official test sets of Subtasks~1 and~2, measured on a CPU-only machine (Intel x86\_64, 14 physical cores, 33.3 GB RAM) over 5 runs.
    312: 
 
 - file: sample\arxiv_sources\2604.02171v1\lrec2026-example.tex (line 334)
-  error: 3 GB
+  error: 33.3 GB
   message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
    333: \end{tabular}
 >  334: \caption{Inference time and precision--speed trade-off on official test sets of Subtasks 1 and 2. Efficiency\,=\,CoNLL~F\textsubscript{1}\,/\, inference time (s). Measured on an Intel x86\_64 CPU (14 cores, 33.3 GB RAM) over 5 runs.}
@@ -929,13 +866,6 @@
     18: & \shortstack[c]{64KiB/\\PE} 
 >   19: & \shortstack[c]{128KiB/\\128PE} \\ 
     20: 
-
-- file: sample\arxiv_sources\2604.02310v1\paper-format1.tex (line 211)
-  error: 20180516-MB
-  message: If this is a unit, consider using the siunitx(\SI{number}{unit}). It provides better spacing and formatting for units.
-   210: % Projects, sources  
->  211: Details of the data presented in this work, and planned for the upcoming papers in this series are given in Table~\ref{tab:pulsar_properties}. They were principally recorded as part of a MeerKAT Open Time proposal (OT4, PI: Li). We also include observations from the MeerTime Large Survey Proposal, specifically from the Globular Cluster programme (Proposal ID: SCI-20180516-MB-04).  
-   212: %Backends - fold mode and search mode.
 
 - file: sample\arxiv_sources\2604.02320v1\X_suppl.tex (line 46)
   error: 80GB

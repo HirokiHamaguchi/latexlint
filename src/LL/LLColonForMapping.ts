@@ -33,6 +33,13 @@ export default function LLColonForMapping(doc: vscode.TextDocument, txt: LLText)
                 if (i < 0) break;
                 if (txt.text[i] === '$') break;
                 if (txt.text[i] === ':') {
+                    // Skip \: spacing and keep looking for the mapping colon.
+                    let start = i;
+                    while (txt.text[start - 1] === '\\') start--;
+                    if ((i - start) % 2 === 1) {
+                        i = start - 1;
+                        continue;
+                    }
                     const strColon2Arrow = txt.text.slice(i + 1, match.index);
                     if (!strColon2Arrow.includes('\\(') &&
                         !strColon2Arrow.includes('\\[') &&

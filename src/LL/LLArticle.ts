@@ -42,6 +42,12 @@ function isWrongArticle(article: string, content: string): boolean {
   // 3. Extract the "spoken" leading unit
   let target: string | null = null;
 
+  // Use the Greek letter's name even for variant glyphs. Upsilon has two pronunciations.
+  if (/^\\(alpha|epsilon|varepsilon|eta|iota|omicron|omega|Omega)$/.test(main))
+    return normalizedArticle === "a";
+  if (/^\\(beta|[Gg]amma|[Dd]elta|zeta|[Tt]heta|vartheta|kappa|varkappa|[Ll]ambda|mu|nu|[Xx]i|[Pp]i|varpi|rho|varrho|[Ss]igma|varsigma|tau|[Pp]hi|varphi|chi|[Pp]si)$/.test(main))
+    return normalizedArticle === "an";
+
   // Case: plain single character
   if (main.length === 1)
     target = main.toLowerCase();

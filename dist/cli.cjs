@@ -8440,7 +8440,7 @@ var severity = {
 
 // src/cli/config.ts
 var defaults = define_LATEXLINT_DEFAULTS_default;
-var version = "2.0.2";
+var version = "2.0.3";
 function stringArray(value, key) {
   if (!Array.isArray(value) || value.some((item) => typeof item !== "string"))
     throw new Error(`${key} must be an array of strings`);
@@ -8914,7 +8914,7 @@ function ranges2diagnostics(code, messages2, ranges) {
 }
 
 // src/LL/LLAlignAnd.ts
-var ALIGN_OPERATOR_BEFORE_AMPERSAND_PATTERN = /(=|<|>|\\neq|\\leq|\\geq|\\le|\\ge|\\succ|\\prec|\\succeq|\\preceq|\\approx|\\asymp|\\iff|\\implies|\\impliedby)\s*&/g;
+var ALIGN_OPERATOR_BEFORE_AMPERSAND_PATTERN = /(=|<|>|\\neq|\\leq|\\geq|\\le|\\ge|\\succ|\\prec|\\succeq|\\preceq|\\approx|\\asymp|\\iff|\\implies|\\impliedby|\\subset(?:n?eq)?|\\supset(?:n?eq)?|\\in|\\notin|\\ni|\\equiv|\\sim|\\simeq|\\cong)\s*&/g;
 function LLAlignAnd(doc, txt) {
   const code = "LLAlignAnd";
   const message = messages[code];
@@ -8999,6 +8999,10 @@ function isWrongArticle(article, content) {
       return false;
   }
   let target = null;
+  if (/^\\(alpha|epsilon|varepsilon|eta|iota|omicron|omega|Omega)$/.test(main2))
+    return normalizedArticle === "a";
+  if (/^\\(beta|[Gg]amma|[Dd]elta|zeta|[Tt]heta|vartheta|kappa|varkappa|[Ll]ambda|mu|nu|[Xx]i|[Pp]i|varpi|rho|varrho|[Ss]igma|varsigma|tau|[Pp]hi|varphi|chi|[Pp]si)$/.test(main2))
+    return normalizedArticle === "an";
   if (main2.length === 1)
     target = main2.toLowerCase();
   if (main2 === "\\ell")
@@ -9258,6 +9262,12 @@ function LLColonForMapping(doc, txt) {
         if (i < 0) break;
         if (txt.text[i] === "$") break;
         if (txt.text[i] === ":") {
+          let start = i;
+          while (txt.text[start - 1] === "\\") start--;
+          if ((i - start) % 2 === 1) {
+            i = start - 1;
+            continue;
+          }
           const strColon2Arrow = txt.text.slice(i + 1, match.index);
           if (!strColon2Arrow.includes("\\(") && !strColon2Arrow.includes("\\[") && !strColon2Arrow.includes("\\begin{") && isCorrectBraces(strColon2Arrow)) {
             const startPos = doc.positionAt(i);
@@ -29784,35 +29794,20 @@ function LLSharp(doc, txt) {
 
 // src/LL/LLSI.ts
 init_define_LATEXLINT_DEFAULTS();
+var amount = /(?<![\d@_/\\]|\d\.)\d+(?:\.\d+)?/;
+var spacing = /(?:\$|\\\))?(?:[ \t~]|\\[,;: ])*(?:\$|\\\()?/;
+var format = /(?:\\(?:mathrm|text|textnormal|textrm|mbox)\{)?/;
+var unit = /(?:k|[KMGTPEZY]i?)B(?![a-zA-Z])/;
+var quantity = new RegExp(
+  amount.source + spacing.source + format.source + unit.source,
+  "g"
+);
 function LLSI(doc, txt) {
   if (doc.languageId !== "latex") return [];
   const ranges = [];
-  for (const match of txt.text.matchAll(/B(?![a-zA-Z])/g)) {
-    let i = match.index;
-    if (!/(?:k|K|M|G|T|P|E|Z|Y|Ki|Mi|Gi|Ti|Pi|Ei|Zi|Yi)$/.test(
-      txt.text.slice(Math.max(0, i - 2), i)
-    ))
-      continue;
-    let i2 = txt.text[match.index - 1] === "i" ? match.index - 2 : match.index - 1;
-    if (/[a-zA-Z\\]/.test(txt.text[i2 - 1])) continue;
-    let is_valid = true;
-    while (i > 0 && !/\d/.test(txt.text[i])) {
-      if (txt.text[i] === ")") is_valid = false;
-      i--;
-    }
-    if (!is_valid) continue;
-    while (i > 0 && /\d/.test(txt.text[i - 1])) i--;
-    if (i > 0) {
-      const charBeforeNumber = txt.text[i - 1];
-      if (["@", "_", "/", "\\"].includes(charBeforeNumber)) continue;
-    }
-    const j = match.index + 1;
-    const match2 = txt.text.slice(i, j).match(/\d\S* ?\S*/);
-    if (!match2 || match2[0].length !== j - i) continue;
-    const startPos = doc.positionAt(i);
-    const endPos = doc.positionAt(j);
-    ranges.push(new Range(startPos, endPos));
-  }
+  for (const [start, end] of txt.validRanges)
+    for (const match of txt.text.slice(start, end).matchAll(quantity))
+      ranges.push(match2range(doc, match, start));
   const code = "LLSI";
   const message = messages[code];
   return ranges2diagnostics(code, message, ranges);

@@ -31,18 +31,12 @@ if ($LASTEXITCODE -ne 0) { throw "Marketplace publish failed." }
 npm.cmd publish
 if ($LASTEXITCODE -ne 0) { throw "npm publish failed." }
 
-$publishedVersion = npm.cmd view latexlint version
-if ($LASTEXITCODE -ne 0 -or $publishedVersion -ne $version) {
-    throw "Verify the npm release before continuing."
-}
-
 git push origin HEAD
 git push origin "v$version"
 ```
 
-公開準備スクリプトでも、バージョン変更前にnpm認証を確認します。
-途中で公開に失敗した場合は、公開済みの配布先とタグを確認し、
-同じバージョンで未完了の操作から再開してください。
+公開準備スクリプトでも、バージョン変更前にnpm認証を確認する。
+途中で公開に失敗した場合は、公開済みの配布先とタグを確認し、同じバージョンで未完了の操作から再開。
 
 認証手順: [npm login](https://docs.npmjs.com/cli/v10/commands/npm-login/)、
 [npm whoami](https://docs.npmjs.com/cli/v10/commands/npm-whoami/)
@@ -52,3 +46,27 @@ Extension URL: https://marketplace.visualstudio.com/items?itemName=hari64boli64.
 Hub URL: https://marketplace.visualstudio.com/manage/publishers/hari64boli64/extensions/latexlint/hub
 
 npm URL: https://www.npmjs.com/package/latexlint
+
+## Web 版の更新
+
+公開と push が完了したら、`latexlint` ディレクトリから続けて以下を実行。
+
+```powershell
+$version = node -p "require('./package.json').version"
+Set-Location ../latexpages -ErrorAction Stop
+npm.cmd install --save-exact "latexlint@$version"
+if ($LASTEXITCODE -ne 0) { throw "Failed to install latexlint@$version." }
+```
+
+npm への反映待ちで指定した版が見つからない場合は、少し待ってから再実行。
+
+```powershell
+uv run script/main.py
+if ($LASTEXITCODE -ne 0) { throw "Web generation or tests failed." }
+git add -A
+git commit -m "Update latexlint to v$version and sync Web assets"
+if ($LASTEXITCODE -ne 0) { throw "Web commit failed." }
+git push origin main
+```
+
+push 後に [GitHub Actions](https://github.com/HirokiHamaguchi/latexpages/actions)でデプロイの成功を確認。
